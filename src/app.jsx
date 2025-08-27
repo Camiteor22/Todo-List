@@ -5,6 +5,7 @@ import TodoList from "./componets/TodoList";
 function App() {
   const [todos, setTodos] = useState([]);
   const [filter, setFilter] = useState("all"); // all, active, completed
+  const [showStats, setShowStats] = useState(true);
 
   // Agregar tarea
   const addTodo = (text) => {
