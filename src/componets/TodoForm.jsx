@@ -14,6 +14,12 @@ function TodoForm({ addTodo }) {
     setText(""); // limpiar input
   };
 
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter") {
+      handleSubmit(e);
+    }
+  };
+
   return (
     <form onSubmit={handleSubmit} className="todo-form">
       <input
@@ -21,6 +27,7 @@ function TodoForm({ addTodo }) {
         placeholder="Escribe una tarea..."
         value={text}
         onChange={(e) => setText(e.target.value)}
+        onKeyPress={handleKeyPress}
       />
       <button type="submit">Agregar</button>
     </form>
