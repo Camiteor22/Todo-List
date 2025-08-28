@@ -5,6 +5,7 @@ function TodoItem({ todo, toggleTodo, deleteTodo }) {
     <li className={`todo-item ${todo.completed ? "completed" : ""}`}>
       <input
         type="checkbox"
+        aria-label={`Marcar tarea como ${todo.completed ? 'pendiente' : 'completada'}`}
         checked={todo.completed}
         onChange={() => toggleTodo(todo.id)}
       />
@@ -13,6 +14,7 @@ function TodoItem({ todo, toggleTodo, deleteTodo }) {
         onClick={() => deleteTodo(todo.id)}
         className="delete-btn"
         title="Eliminar tarea"
+        aria-label={`Eliminar tarea: ${todo.text}`}
       >
         🗑️
       </button>

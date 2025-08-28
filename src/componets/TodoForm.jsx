@@ -25,6 +25,8 @@ function TodoForm({ addTodo }) {
       <input
         type="text"
         placeholder="Escribe una tarea..."
+        aria-label="Nueva tarea"
+        autoFocus
         value={text}
         onChange={(e) => setText(e.target.value)}
         onKeyPress={handleKeyPress}
