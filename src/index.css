@@ -61,6 +61,11 @@ h1 {
   box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
 }
 
+.todo-form button:focus-visible {
+  outline: 3px solid rgba(102, 126, 234, 0.6);
+  outline-offset: 2px;
+}
+
 .filters {
   display: flex;
   gap: 10px;
@@ -87,6 +92,11 @@ h1 {
   background: #667eea;
   color: white;
   border-color: #667eea;
+}
+
+.filters button:focus-visible {
+  outline: 3px solid rgba(102, 126, 234, 0.6);
+  outline-offset: 2px;
 }
 
 .todo-list {
@@ -129,6 +139,11 @@ h1 {
   accent-color: #667eea;
 }
 
+.todo-item input[type="checkbox"]:focus-visible {
+  outline: 3px solid rgba(102, 126, 234, 0.6);
+  outline-offset: 2px;
+}
+
 .todo-item span {
   flex: 1;
   font-size: 16px;
@@ -149,6 +164,11 @@ h1 {
 .delete-btn:hover {
   background: #c82333;
   transform: scale(1.1);
+}
+
+.delete-btn:focus-visible {
+  outline: 3px solid rgba(220, 53, 69, 0.6);
+  outline-offset: 2px;
 }
 
 .stats {
