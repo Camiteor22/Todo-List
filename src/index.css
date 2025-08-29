@@ -17,10 +17,18 @@ body {
 
 h1 {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   color: #333;
   font-size: 2.5rem;
   font-weight: 700;
+}
+
+.auto-save-info {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #6c757d;
+  font-size: 14px;
+  font-style: italic;
 }
 
 .todo-form {
@@ -185,6 +193,29 @@ h1 {
   font-size: 18px;
   font-weight: 600;
   color: #333;
+}
+
+.clear-completed-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clear-completed-btn:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
+.clear-completed-btn:focus-visible {
+  outline: 3px solid rgba(108, 117, 125, 0.6);
+  outline-offset: 2px;
 }
 
 /* Responsive design */

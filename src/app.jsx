@@ -3,29 +3,51 @@ import TodoForm from "./componets/TodoForm";
 import TodoList from "./componets/TodoList";
 
 function App() {
-  const [todos, setTodos] = useState([]);
+  // Cargar tareas desde localStorage al inicializar
+  const [todos, setTodos] = useState(() => {
+    const savedTodos = localStorage.getItem('todos');
+    return savedTodos ? JSON.parse(savedTodos) : [];
+  });
   const [filter, setFilter] = useState("all"); // all, active, completed
   const [showStats, setShowStats] = useState(true);
+
+  // Función para guardar tareas en localStorage
+  const saveTodosToStorage = (newTodos) => {
+    localStorage.setItem('todos', JSON.stringify(newTodos));
+  };
 
   // Agregar tarea
   const addTodo = (text) => {
     const newTodo = { id: Date.now(), text, completed: false };
-    setTodos([...todos, newTodo]);
+    const newTodos = [...todos, newTodo];
+    setTodos(newTodos);
+    saveTodosToStorage(newTodos);
   };
 
   // Marcar tarea como completada
   const toggleTodo = (id) => {
-    setTodos(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
+    const newTodos = todos.map((todo) =>
+      todo.id === id ? { ...todo, completed: !todo.completed } : todo
     );
+    setTodos(newTodos);
+    saveTodosToStorage(newTodos);
   };
 
   // Eliminar tarea
   const deleteTodo = (id) => {
     if (window.confirm("¿Seguro que deseas eliminar esta tarea?")) {
-      setTodos(todos.filter((todo) => todo.id !== id));
+      const newTodos = todos.filter((todo) => todo.id !== id);
+      setTodos(newTodos);
+      saveTodosToStorage(newTodos);
+    }
+  };
+
+  // Limpiar tareas completadas
+  const clearCompleted = () => {
+    if (window.confirm("¿Seguro que deseas eliminar todas las tareas completadas?")) {
+      const newTodos = todos.filter((todo) => !todo.completed);
+      setTodos(newTodos);
+      saveTodosToStorage(newTodos);
     }
   };
 
@@ -44,6 +66,7 @@ function App() {
   return (
     <div className="container">
       <h1>Todo List</h1>
+      <p className="auto-save-info">💾 Las tareas se guardan automáticamente</p>
 
       <TodoForm addTodo={addTodo} />
 
@@ -75,6 +98,15 @@ function App() {
         <p>Total: {total}</p>
         <p>Pendientes: {pending}</p>
         <p>Completadas: {completed}</p>
+        {completed > 0 && (
+          <button 
+            onClick={clearCompleted}
+            className="clear-completed-btn"
+            title="Eliminar todas las tareas completadas"
+          >
+            🧹 Limpiar Completadas
+          </button>
+        )}
       </div>
     </div>
   );
